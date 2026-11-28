@@ -370,6 +370,7 @@ export default function App() {
             onClick={() => collect(t)}
             onMouseEnter={() => setHoveredTreasure(t)}
             onMouseLeave={() => setHoveredTreasure((h) => h?.id === t.id ? null : h)}
+            aria-label={`Voler : ${info.label}`}
             className={`pop-in group absolute z-20 ${awake ? "cursor-not-allowed" : "cursor-pointer"}`}
             style={{ left: `${t.x}%`, top: `${t.y}%`, width: size, height: size, transform: "translate(-50%, -50%)" }}
           >
@@ -585,15 +586,15 @@ export default function App() {
 
           {/* buttons */}
           <div className="pointer-events-auto flex gap-1.5">
-            <button onClick={toggleMusic} title={musicMuted ? "Musique : OFF" : "Musique : ON"}
+            <button onClick={toggleMusic} aria-label={musicMuted ? "Activer la musique" : "Couper la musique"} title={musicMuted ? "Musique : OFF" : "Musique : ON"}
               className="cursor-pointer rounded-lg border border-stone-700 bg-black/70 px-2.5 py-1 text-xs backdrop-blur-sm transition hover:border-amber-500/60">
               {musicMuted ? "🔇" : "🎵"}
             </button>
-            <button onClick={toggleSfx} title={sfxMuted ? "Sons : OFF" : "Sons : ON"}
+            <button onClick={toggleSfx} aria-label={sfxMuted ? "Activer les effets sonores" : "Couper les effets sonores"} title={sfxMuted ? "Sons : OFF" : "Sons : ON"}
               className="cursor-pointer rounded-lg border border-stone-700 bg-black/70 px-2.5 py-1 text-xs backdrop-blur-sm transition hover:border-amber-500/60">
               {sfxMuted ? "🔇" : "🔊"}
             </button>
-            <button onClick={() => { playClick(); setShowInventory(!showInventory); }} title="Hauts-faits"
+            <button onClick={() => { playClick(); setShowInventory(!showInventory); }} aria-label="Hauts-faits" title="Hauts-faits"
               className="cursor-pointer rounded-lg border border-stone-700 bg-black/70 px-2.5 py-1 text-xs backdrop-blur-sm transition hover:border-amber-500/60">
               🏆
             </button>
